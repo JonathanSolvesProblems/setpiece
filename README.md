@@ -1,5 +1,7 @@
 # Setpiece
 
+> **Archived, December 2026.** Built for the Meta VR Start Developer Competition 2026 (Productivity track); it did not place. The live site still works, but it no longer pays for the set designer or its voice: without keys, sets come from the built-in library of 51 pieces and the replies are shown as text. To use the set designer, add your own Anthropic key under **Use your own keys** on the page, before Enter XR; add an ElevenLabs key there too to hear it. Keys stay in your browser and are passed on for each request, not stored.
+
 Say the shot, and a 1:10 film set builds itself on your kitchen table, piece by piece, with the camera already framed. Then block it with your hands: move the wooden stand-ins, the tennis ball where the creature's eyes will be, the cars and whatever the set designer made; look through the lens, snap, and leave with the storyboard, the shot list and the eyeline for each actor.
 
 Live: https://setpiece.jonathansolvesproblems.com

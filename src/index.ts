@@ -17,7 +17,8 @@ import { SetLightSystem } from './set-light.js';
 import { prefetchListener } from './voice.js';
 import { micAnswer } from './mic.js';
 import { startOver } from './start-over.js';
-import { keepOwnKey, ownKey } from './own-key.js';
+import { keepOwnKey, keepOwnVoiceKey, ownKey, ownVoiceKey } from './own-key.js';
+import { voiceAgain } from './speech.js';
 import { WalkthroughPointerSystem } from './pointer.js';
 import { SightlineSystem } from './sightline.js';
 import { EffectSoundSystem } from './effect-sound.js';
@@ -353,13 +354,30 @@ World.create(document.getElementById('scene-container') as HTMLDivElement, optio
       world.getSystem(DirectorSystem)?.again();
     }
   });
+  // A visitor's own ElevenLabs key, for hearing the replies: kept in this browser, sent with each spoken reply.
+  const voiceForm = document.getElementById('own-voice-key-form') as HTMLFormElement | null;
+  const voiceBox = document.getElementById('own-voice-key') as HTMLInputElement | null;
+  const voiceNote = document.getElementById('own-voice-key-note');
+  const voiceResting = voiceNote?.textContent ?? '';
+  if (voiceBox != null && ownVoiceKey() !== '') voiceBox.placeholder = 'Your voice key is in use. Empty and Keep to forget it.';
+  voiceForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (voiceBox == null || voiceNote == null) return;
+    const kept = keepOwnVoiceKey(voiceBox.value);
+    voiceNote.textContent = !kept ? 'That is not the shape of an ElevenLabs key (sk_...). Nothing was kept.' : voiceBox.value.trim() === '' ? `Forgotten. ${voiceResting}` : 'Kept in this browser. The replies are now read in your voice account.';
+    if (kept) {
+      voiceBox.placeholder = voiceBox.value.trim() === '' ? 'ElevenLabs key, sk_...' : 'Your voice key is in use. Empty and Keep to forget it.';
+      voiceBox.value = '';
+      voiceAgain();
+    }
+  });
   // The site's budget for the designer spent: the box opens by itself and says why, with where a key is made.
   const keyDetails = document.querySelector<HTMLDetailsElement>('details.own-key');
   const keySummary = keyDetails?.querySelector('summary') ?? null;
   const keySummaryResting = keySummary?.textContent ?? '';
   (globals.designerSpent as Signal<boolean>).subscribe((spent) => {
     if (keyDetails == null || keySummary == null) return;
-    keySummary.textContent = spent ? 'The set designer has used up this site\'s budget. Use your own Anthropic key to carry on' : keySummaryResting;
+    keySummary.textContent = spent ? 'This demo now runs on your own keys. Add yours to have the set designer build from your words' : keySummaryResting;
     if (spent) keyDetails.open = true;
   });
   // Shots to try, for a visitor who has not thought of one yet: the shot goes in the box and is built.

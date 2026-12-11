@@ -111,13 +111,20 @@
             </div>
             <p class="marks-note ask-note" id="page-ask-note" aria-live="polite">Say what happens in the shot. The set designer builds it piece by piece, and every piece can be moved.</p>
             <details class="own-key">
-              <summary>Use your own Anthropic key</summary>
+              <summary>Use your own keys</summary>
+              <p class="marks-note">The competition is over, so this demo no longer pays for the set designer or its voice. Without keys, sets come from the built-in library of 51 pieces and the replies are shown as text. With your own Anthropic key the set designer builds from your words; with your own ElevenLabs key you also hear it.</p>
               <form class="ask" id="own-key-form" autocomplete="off">
-                <input id="own-key" name="key" type="password" maxlength="260" placeholder="sk-ant-..." aria-describedby="own-key-note" />
+                <input id="own-key" name="key" type="password" maxlength="260" placeholder="Anthropic key, sk-ant-..." aria-describedby="own-key-note" />
                 <button class="block" type="submit">Keep</button>
               </form>
-              <p class="marks-note">A key is made at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com/settings/keys</a>.</p>
-              <p class="marks-note" id="own-key-note">Not needed: the site's own key answers. Yours is kept in this browser only and sent with your requests to this site's server, which passes it to Anthropic and does not store it. Empty the box and press Keep to forget it.</p>
+              <p class="marks-note">An Anthropic key is made at <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com/settings/keys</a>.</p>
+              <p class="marks-note" id="own-key-note">Kept in this browser only and sent with your requests to this site's server, which passes it to Anthropic and does not store it. Empty the box and press Keep to forget it.</p>
+              <form class="ask" id="own-voice-key-form" autocomplete="off">
+                <input id="own-voice-key" name="voice-key" type="password" maxlength="200" placeholder="ElevenLabs key, sk_..." aria-describedby="own-voice-key-note" />
+                <button class="block" type="submit">Keep</button>
+              </form>
+              <p class="marks-note">An ElevenLabs key is made at <a href="https://elevenlabs.io/app/developers/api-keys" target="_blank" rel="noopener">elevenlabs.io/app/developers/api-keys</a>.</p>
+              <p class="marks-note" id="own-voice-key-note">Kept in this browser only and passed to ElevenLabs for each spoken reply, not stored. Empty the box and press Keep to forget it.</p>
             </details>
             <div class="field">
               <span class="label" id="lens-label">Lens</span>

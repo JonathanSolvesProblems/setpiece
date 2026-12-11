@@ -25,7 +25,7 @@ import { Held, SetPiece, SetRole } from './set-components.js';
 import { TraySystem } from './tray.js';
 import type { Cast, Finish } from './tray.js';
 import { hush, speak } from './speech.js';
-import { designerHeaders } from './own-key.js';
+import { designerHeaders, ownKey } from './own-key.js';
 import { jpegOf, ViewfinderSystem } from './viewfinder.js';
 
 type Globals = {
@@ -192,8 +192,11 @@ export class DirectorSystem extends createSystem({
     try {
       const response = await fetch(ENDPOINT, { method: 'GET', cache: 'no-store' });
       const answer = (await response.json()) as { ready?: boolean };
-      // Only a server that answers, and says it has no key, is taken as off; anything else is tried when asked.
-      if (response.ok) this.status = answer.ready === true ? 'ready' : 'off';
+      // Only a server that answers, and says it has no key, is taken as off; anything else is tried when asked. A
+      // visitor's own key answers in place of the server's, so with one the designer is there either way.
+      if (response.ok) this.status = answer.ready === true || ownKey() !== '' ? 'ready' : 'off';
+      // No key here and none given: the page opens its key box and says why.
+      if (this.status === 'off') (this.globals as unknown as { designerSpent: Signal<boolean> }).designerSpent.value = true;
       // Once a visit, as soon as the designer is there: its instructions go in the cache now, so the first sentence does
       // not also pay for writing them (measured: devpost/results/designer-first-request.json). Not on this machine's own
       // address, where the tests reload the page many times an hour.

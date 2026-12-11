@@ -112,7 +112,7 @@ export class CoverageSystem extends createSystem({
     const g = this.globals as unknown as Globals;
     const director = this.world.getSystem(DirectorSystem);
     if (this.running()) return 'ALREADY COVERING | Say stop, or pinch Stop coverage, to end it.';
-    if (director == null || !director.available()) return 'COVERAGE NEEDS THE SET DESIGNER | It is not taking requests right now.';
+    if (director == null || !director.available()) return 'COVERAGE NEEDS THE SET DESIGNER | This demo has no key for it any more. Add your own Anthropic key on the page, before Enter XR.';
     if (g.trayOn.peek().length === 0) return 'NOTHING TO COVER | Say the shot first, and the set goes up.';
     if (g.takeState.peek() !== 'idle') return 'A TAKE IS RUNNING | Stop the take, then say cover it.';
     if (this.queries.held.entities.size > 0) return 'PUT IT DOWN FIRST | Let go of the piece, then say cover it.';

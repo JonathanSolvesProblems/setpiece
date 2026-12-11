@@ -25,6 +25,8 @@ export const StoreKey = {
   Far: 'setpiece.far.v1',
   /** A visitor's own Anthropic key, if they gave one on the page (src/own-key.ts). */
   OwnKey: 'setpiece.ownkey.v1',
+  /** A visitor's own ElevenLabs key, for the spoken replies (src/own-key.ts). */
+  OwnVoiceKey: 'setpiece.ownvoicekey.v1',
 } as const;
 
 type Key = (typeof StoreKey)[keyof typeof StoreKey];

@@ -137,7 +137,7 @@ export async function POST(request: Request): Promise<Response> {
   const own = request.headers.get('x-setpiece-key')?.trim() ?? '';
   const usingOwn = /^sk-ant-[A-Za-z0-9_-]{20,240}$/.test(own);
   const apiKey = usingOwn ? own : KEY();
-  if (!apiKey) return refuse(503, 'The set designer has no key on this server.');
+  if (!apiKey) return refuse(503, 'This demo has no key for the set designer any more, so sets come from the library. Add your own Anthropic key on the page to use it.');
   // Vercel writes the visitor's address itself; a header the caller sent is only used off Vercel.
   const visitor =
     request.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() ||

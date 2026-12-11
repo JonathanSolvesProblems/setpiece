@@ -11,6 +11,7 @@
  * whatever was being said about the last one. If the server has no voice (no key, the allowance spent) it stops
  * asking for the rest of the visit; the recorded lines still play, and the panel says it all anyway.
  */
+import { voiceHeaders } from './own-key.js';
 import { loadJson, saveJson, StoreKey } from './store.js';
 import type { LineKey } from './spoken-lines.js';
 
@@ -29,6 +30,10 @@ let unavailable = false;
 let spent: (() => void) | null = null;
 export function onVoiceSpent(tell: () => void): void {
   spent = tell;
+}
+/** A visitor has just given their own voice key (or taken it away): the replies are asked for again. */
+export function voiceAgain(): void {
+  unavailable = false;
 }
 let speaking = false;
 let playing: HTMLAudioElement | null = null;
@@ -150,7 +155,7 @@ async function sayAll(): Promise<void> {
           fetching = new AbortController();
           const response = await fetch('/api/speak', {
             method: 'POST',
-            headers: { 'content-type': 'application/json' },
+            headers: voiceHeaders(),
             body: JSON.stringify({ text: item.text, voice, pass: item.pass }),
             signal: fetching.signal,
           });

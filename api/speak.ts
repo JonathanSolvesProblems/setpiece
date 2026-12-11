@@ -58,7 +58,10 @@ export function GET(): Response {
 export async function POST(request: Request): Promise<Response> {
   if (!allowed(request.headers.get('origin') ?? '')) return quiet(403, true);
   if (!(request.headers.get('content-type') ?? '').startsWith('application/json')) return quiet(415, false);
-  const key = KEY();
+  // A visitor's own key, from the page's field, reads their lines in place of the site's (which has none since the
+  // competition ended). It is used for this request and nothing else: not kept, not logged.
+  const own = request.headers.get('x-setpiece-voice-key')?.trim() ?? '';
+  const key = /^(sk_[A-Za-z0-9]{20,120}|[A-Fa-f0-9]{32})$/.test(own) ? own : KEY();
   if (!key) return quiet(503, true);
   const visitor =
     request.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() ||
